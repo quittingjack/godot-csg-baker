@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://demo/baked/meshes/wooden_crate.res" id="1_ltvny"]
+
+[node name="WoodenCrate" type="Node3D" unique_id=589225438]
+
+[node name="CrateMesh" type="MeshInstance3D" parent="." unique_id=863834281]
+mesh = ExtResource("1_ltvny")
+
+[node name="LiftAnchor" type="Marker3D" parent="CrateMesh" unique_id=327785813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)

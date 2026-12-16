@@ -1,0 +1,285 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://demo/demo_scene.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://demo/csg_sources/stone_archway.tscn" id="2_src_arch"]
+[ext_resource type="PackedScene" path="res://demo/csg_sources/wooden_crate.tscn" id="3_src_crate"]
+[ext_resource type="PackedScene" path="res://demo/csg_sources/street_lantern.tscn" id="4_src_lantern"]
+[ext_resource type="PackedScene" path="res://demo/baked/stone_archway.tscn" id="5_baked_arch"]
+[ext_resource type="PackedScene" path="res://demo/baked/wooden_crate.tscn" id="6_baked_crate"]
+[ext_resource type="PackedScene" path="res://demo/baked/street_lantern.tscn" id="7_baked_lantern"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.11, 0.16, 0.26, 1)
+sky_horizon_color = Color(0.24, 0.31, 0.42, 1)
+ground_bottom_color = Color(0.08, 0.1, 0.14, 1)
+ground_horizon_color = Color(0.18, 0.22, 0.28, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_color = Color(0.76, 0.82, 0.92, 1)
+ambient_light_energy = 0.52
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(16, 0.2, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.15, 0.18, 0.23, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+size = Vector3(4.1, 0.14, 3.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_src_platform"]
+albedo_color = Color(0.27, 0.22, 0.19, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_baked_platform"]
+albedo_color = Color(0.18, 0.24, 0.3, 1)
+roughness = 0.82
+
+[sub_resource type="BoxMesh" id="BoxMesh_divider"]
+size = Vector3(0.06, 0.04, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_divider"]
+albedo_color = Color(0.55, 0.62, 0.72, 1)
+roughness = 0.5
+
+[node name="DemoScene" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848048, -0.354736, 0.393672, 0, 0.742771, 0.669546, -0.529919, -0.567807, 0.629906, 0, 6, 0)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 0.95
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.819152, 0.24321, -0.519837, 0, 0.906308, 0.422618, 0.573576, 0.346189, -0.742404, 0, 4, 0)
+light_color = Color(0.68, 0.82, 1, 1)
+light_energy = 0.42
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.9)
+fov = 40.0
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+
+[node name="Divider" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("BoxMesh_divider")
+surface_material_override/0 = SubResource("StandardMaterial3D_divider")
+
+[node name="SourcePlatform" type="Node3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 0, 0)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Stage/SourcePlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0)
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_src_platform")
+
+[node name="HeaderLabel" type="Label3D" parent="Stage/SourcePlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.98, -0.55)
+billboard = 1
+modulate = Color(0.98, 0.62, 0.28, 1)
+text = "SOURCE CSG
+(Runtime Boolean Shapes)"
+font_size = 38
+outline_size = 9
+
+[node name="Props" type="Node3D" parent="Stage/SourcePlatform"]
+
+[node name="StoneArchway" parent="Stage/SourcePlatform/Props" instance=ExtResource("2_src_arch")]
+transform = Transform3D(0.992809, 0, 0.119712, 0, 1, 0, -0.119712, 0, 0.992809, 0, 0, -0.55)
+
+[node name="WoodenCrate" parent="Stage/SourcePlatform/Props" instance=ExtResource("3_src_crate")]
+transform = Transform3D(0.939373, 0, 0.342898, 0, 1, 0, -0.342898, 0, 0.939373, -0.92, 0, 0.72)
+
+[node name="StreetLantern" parent="Stage/SourcePlatform/Props" instance=ExtResource("4_src_lantern")]
+transform = Transform3D(0.913089, 0, -0.40776, 0, 1, 0, 0.40776, 0, 0.913089, 0.95, 0, 0.62)
+
+[node name="BakedPlatform" type="Node3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0, 0)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Stage/BakedPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0)
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_baked_platform")
+
+[node name="HeaderLabel" type="Label3D" parent="Stage/BakedPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.98, -0.55)
+billboard = 1
+modulate = Color(0.28, 0.76, 0.98, 1)
+text = "BAKED STATIC MESH
+(MeshInstance3D + .res ArrayMesh)"
+font_size = 38
+outline_size = 9
+
+[node name="Props" type="Node3D" parent="Stage/BakedPlatform"]
+
+[node name="StoneArchway" parent="Stage/BakedPlatform/Props" instance=ExtResource("5_baked_arch")]
+transform = Transform3D(0.992809, 0, 0.119712, 0, 1, 0, -0.119712, 0, 0.992809, 0, 0, -0.55)
+
+[node name="WoodenCrate" parent="Stage/BakedPlatform/Props" instance=ExtResource("6_baked_crate")]
+transform = Transform3D(0.939373, 0, 0.342898, 0, 1, 0, -0.342898, 0, 0.939373, -0.92, 0, 0.72)
+
+[node name="StreetLantern" parent="Stage/BakedPlatform/Props" instance=ExtResource("7_baked_lantern")]
+transform = Transform3D(0.913089, 0, -0.40776, 0, 1, 0, 0.40776, 0, 0.913089, 0.95, 0, 0.62)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBanner" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 560.0
+offset_bottom = 72.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopBanner"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopBanner/Margin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/TopBanner/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Godot CSG Baker — Source CSG vs. Baked Mesh"
+
+[node name="Hint" type="Label" parent="HUD/TopBanner/Margin/VBox"]
+modulate = Color(0.78, 0.84, 0.92, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Drag to orbit | Scroll to zoom | Click 'Re-Bake Now' to live-bake all 3 demo props"
+
+[node name="BottomPanel" type="MarginContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="HBox" type="HBoxContainer" parent="HUD/BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SourceCard" type="PanelContainer" parent="HUD/BottomPanel/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="HUD/BottomPanel/HBox/SourceCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/BottomPanel/HBox/SourceCard/Margin"]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="HUD/BottomPanel/HBox/SourceCard/Margin/VBox"]
+modulate = Color(0.98, 0.62, 0.28, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Left: Source CSG Scenes (demo/csg_sources/)"
+
+[node name="StatsLabel" type="Label" parent="HUD/BottomPanel/HBox/SourceCard/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Loading stats..."
+
+[node name="ControlsCard" type="PanelContainer" parent="HUD/BottomPanel/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="HUD/BottomPanel/HBox/ControlsCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/BottomPanel/HBox/ControlsCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="HUD/BottomPanel/HBox/ControlsCard/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Interactive Controls"
+horizontal_alignment = 1
+
+[node name="ButtonsRow" type="HBoxContainer" parent="HUD/BottomPanel/HBox/ControlsCard/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="RebakeButton" type="Button" parent="HUD/BottomPanel/HBox/ControlsCard/Margin/VBox/ButtonsRow"]
+layout_mode = 2
+text = "Re-Bake Now"
+
+[node name="TurntableButton" type="Button" parent="HUD/BottomPanel/HBox/ControlsCard/Margin/VBox/ButtonsRow"]
+layout_mode = 2
+toggle_mode = true
+text = "Rotate Props"
+
+[node name="ResetCamButton" type="Button" parent="HUD/BottomPanel/HBox/ControlsCard/Margin/VBox/ButtonsRow"]
+layout_mode = 2
+text = "Reset Camera"
+
+[node name="ActionStatus" type="Label" parent="HUD/BottomPanel/HBox/ControlsCard/Margin/VBox"]
+modulate = Color(0.75, 0.9, 0.8, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Identical triangles & materials; zero CSG overhead on right."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BakedCard" type="PanelContainer" parent="HUD/BottomPanel/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="HUD/BottomPanel/HBox/BakedCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/BottomPanel/HBox/BakedCard/Margin"]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="HUD/BottomPanel/HBox/BakedCard/Margin/VBox"]
+modulate = Color(0.28, 0.76, 0.98, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Right: Baked Static Meshes (demo/baked/)"
+
+[node name="StatsLabel" type="Label" parent="HUD/BottomPanel/HBox/BakedCard/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Loading stats..."

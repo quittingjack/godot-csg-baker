@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://demo/baked/meshes/street_lantern.res" id="1_a7wjd"]
+
+[node name="StreetLantern" type="Node3D" unique_id=153827461]
+
+[node name="LanternBody" type="MeshInstance3D" parent="." unique_id=764016060]
+mesh = ExtResource("1_a7wjd")
+
+[node name="LanternLight" type="OmniLight3D" parent="LanternBody" unique_id=133431314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 1.96, 0)
+light_color = Color(1, 0.78, 0.42, 1)
+light_energy = 1.6
+omni_range = 4.5

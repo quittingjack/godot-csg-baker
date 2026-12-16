@@ -1,0 +1,85 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Material" path="res://demo/materials/warm_stone.tres" id="1_stone"]
+[ext_resource type="Material" path="res://demo/materials/aged_brass.tres" id="2_brass"]
+[ext_resource type="Material" path="res://demo/materials/dark_iron.tres" id="3_iron"]
+
+[node name="StoneArchway" type="Node3D"]
+
+[node name="ArchwayStructure" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="MainWall" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+size = Vector3(2.3, 2.5, 0.68)
+material = ExtResource("1_stone")
+
+[node name="LeftPlinth" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.16, 0)
+size = Vector3(0.84, 0.32, 0.84)
+material = ExtResource("1_stone")
+
+[node name="RightPlinth" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.16, 0)
+size = Vector3(0.84, 0.32, 0.84)
+material = ExtResource("1_stone")
+
+[node name="TopCornice" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.56, 0)
+size = Vector3(2.58, 0.22, 0.86)
+material = ExtResource("1_stone")
+
+[node name="DoorCutRect" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+operation = 2
+size = Vector3(1.16, 1.44, 1.1)
+material = ExtResource("1_stone")
+
+[node name="DoorCutArch" type="CSGCylinder3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.38, 0)
+operation = 2
+radius = 0.58
+height = 1.1
+sides = 20
+material = ExtResource("1_stone")
+
+[node name="LeftNiche" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 1.45, 0.29)
+operation = 2
+size = Vector3(0.28, 0.6, 0.22)
+material = ExtResource("1_stone")
+
+[node name="RightNiche" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 1.45, 0.29)
+operation = 2
+size = Vector3(0.28, 0.6, 0.22)
+material = ExtResource("1_stone")
+
+[node name="KeystoneEmblem" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0.34)
+size = Vector3(0.32, 0.34, 0.14)
+material = ExtResource("2_brass")
+
+[node name="LeftSconceBar" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 1.24, 0.28)
+size = Vector3(0.06, 0.22, 0.06)
+material = ExtResource("3_iron")
+
+[node name="RightSconceBar" type="CSGBox3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 1.24, 0.28)
+size = Vector3(0.06, 0.22, 0.06)
+material = ExtResource("3_iron")
+
+[node name="LeftSconceCup" type="CSGCylinder3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 1.38, 0.28)
+radius = 0.08
+height = 0.1
+sides = 10
+material = ExtResource("2_brass")
+
+[node name="RightSconceCup" type="CSGCylinder3D" parent="ArchwayStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 1.38, 0.28)
+radius = 0.08
+height = 0.1
+sides = 10
+material = ExtResource("2_brass")

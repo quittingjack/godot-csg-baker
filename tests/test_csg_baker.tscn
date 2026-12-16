@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/test_csg_baker.gd" id="1_test"]
+
+[node name="TestCSGBaker" type="Node"]
+script = ExtResource("1_test")

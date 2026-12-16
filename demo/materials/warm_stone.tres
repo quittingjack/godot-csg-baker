@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "WarmStone"
+albedo_color = Color(0.54, 0.51, 0.46, 1)
+roughness = 0.92
